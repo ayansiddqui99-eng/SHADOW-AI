@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHADOW AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080611;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  text-align: center;
+  color: #c18aff;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+.robot {
+  text-align: center;
+  margin-top: 55px;
+  margin-bottom: 35px;
+  filter: drop-shadow(0 0 20px #a64dff);
+}
+h2 { text-align: center; color: #d5b0ff; }
+p { text-align: center; color: #9991aa; }
+.chat {
+  padding: 18px;
+  margin-top: 35px;
+}
+input {
+  width: 78%;
+  padding: 15px;
+  border-radius: 25px;
+  border: 1px solid #994cff;
+  background: #171125;
+  color: white;
+  outline: none;
+}
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  background: #963cff;
+  color: white;
+  font-weight: bold;
+}
+#messages {
+  height: 300px;
+  overflow-y: auto;
+}
+.msg {
+  background: #191329;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<header>✦ SHADOW AI ✦</header>
+
+<div class="robot">
+  <div style="width:155px;height:125px;margin:auto;background:linear-gradient(145deg,#5420a0,#170c35);border:3px solid #bd7aff;border-radius:38px;box-shadow:0 0 35px #a34aff;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+    <div style="display:flex;gap:25px;">
+      <div style="width:19px;height:27px;border-radius:50%;background:#d9aaff;box-shadow:0 0 18px #c47aff;"></div>
+      <div style="width:19px;height:27px;border-radius:50%;background:#d9aaff;box-shadow:0 0 18px #c47aff;"></div>
+    </div>
+    <div style="width:42px;height:5px;background:#d9aaff;border-radius:10px;margin-top:20px;"></div>
+  </div>
+</div>
+
+<h2>Hello, I'm Shadow</h2>
+<p>Your personal AI assistant</p>
+
+<div class="chat">
+<div id="messages">
+<div class="msg">🤖 Hello! Welcome to SHADOW AI.</div>
+</div>
+
+<input id="question" placeholder="Ask me anything...">
+<button onclick="send()">➤</button>
+</div>
+
+<script>
+function send() {
+ const input = document.getElementById("question");
+ const box = document.getElementById("messages");
+ const q = input.value.trim();
+
+ if (!q) return;
+
+ box.innerHTML += '<div class="msg">👤 ' +
+  q.replace(/[&<>"']/g, c => ({
+   '&':'&amp;','<':'&lt;','>':'&gt;',
+   '"':'&quot;',"'":'&#39;'
+  }[c])) + '</div>';
+
+ box.innerHTML +=
+  '<div class="msg">🤖 I received your message! My AI brain will be connected soon.</div>';
+
+ input.value = "";
+ box.scrollTop = box.scrollHeight;
+}
+</script>
+</body>
+</html>
+
+
